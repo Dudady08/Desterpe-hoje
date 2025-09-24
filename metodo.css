@@ -1,0 +1,324 @@
+/* Base e Variáveis de Cor */
+:root {
+  --rosa-fundo: #960053;
+  --preto-fundo: #000000;
+  --accent-1: #960053;
+  --amarelo-destaque: #ffca2b;
+  --branco-texto: #e6e0f2;
+  --branco-puro: #fff;
+  --vidro-borda: rgba(255, 255, 255, 0.04);
+  --sombra-card: 0 10px 30px rgba(0, 0, 0, 0.6);
+  font-size: 16px;
+}
+
+/* Reset e Estilo Global do Body */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Arial, sans-serif;
+  color: var(--branco-texto);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--rosa-fundo);
+}
+
+/* Títulos Globais */
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* ALTERADO: Padding igual ao das outras páginas */
+  padding: 16px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* REMOVIDO: Altura fixa de 80px foi removida */
+  z-index: 9999;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.navbar a:hover {
+  color: #ec4899;
+}
+
+/* Regra correta para o logo */
+.navbar .logo-img {
+  height: 64px;
+  width: auto;
+  display: block;
+}
+
+/* Regra de Fundos Alternados */
+#inicio { 
+  background-color: var(--rosa-fundo); }
+body > section:nth-of-type(2) {
+   background-color: var(--preto-fundo); }
+body > section:nth-of-type(3) { background-color: var(--preto-fundo); }
+#beneficios { 
+  background-color: var(--rosa-fundo); }
+.cta { background-color: var(--preto-fundo); }
+
+/* Seção Hero (Início) */
+.hero {
+  text-align: center;
+  padding: 160px 22px 80px 22px;
+}
+.hero h1 {
+  font-size: 5rem;
+  color: var(--amarelo-destaque);
+  margin-bottom: 16px;
+}
+.hero h1 span {
+    color: var(--amarelo-destaque);
+}
+.hero p {
+  font-size: 1.9rem;
+  color: var(--branco-puro);
+  max-width: 820px;
+  margin: 0 auto 30px auto;
+}
+
+/* Botões (Estilo Global Unificado - para Método) */
+.btn-primary, .btn-outline {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transform: none;
+    box-shadow: none;
+    font-size: 1.2rem;
+}
+/* Cores Padrão para Botões */
+.btn-primary, .btn-outline {
+    background-color: var(--rosa-fundo);
+    color: var(--branco-puro);
+    border: 2px solid var(--branco-puro);
+}
+/* Cores no Hover para Botões */
+.btn-primary:hover, .btn-outline:hover {
+    background-color: var(--amarelo-destaque);
+    color: #000;
+    border-color: #000;
+}
+
+/* Estilo Padrão das Seções */
+.section {
+    padding: 60px 22px;
+    text-align: center;
+}
+.section h2 {
+    font-size: 2.8rem;
+    color: var(--amarelo-destaque);
+    margin-bottom: 16px;
+}
+.section h2 span {
+    color: var(--branco-puro);
+}
+.section > p {
+    font-size: 1.8rem;
+    max-width: 820px;
+    margin: 0 auto 40px auto;
+}
+
+/* Seção Método (Cards Corpo, Mente, Alma) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+.card {
+  padding: 26px;
+  border: 2px solid var(--branco-puro);
+  border-radius: 25px;
+  background: linear-gradient(135deg, var(--rosa-fundo), var(--preto-fundo));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-10px);
+}
+.card .icon {
+  font-size: 2.3rem;
+  margin-bottom: 15px;
+}
+.card h3 {
+  color: var(--branco-puro);
+  font-size: 1.9rem;
+  margin-bottom: 10px;
+}
+.card p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+/* Seção Método (Blurb / Caixa de Texto Abaixo dos Cards) */
+.blurb-wrap {
+  padding: 0 22px;
+}
+.blurb, .blurb-inner {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+}
+.blurb-inner {
+  background: linear-gradient(135deg, var(--rosa-fundo), var(--preto-fundo));
+  padding: 30px;
+  border-radius: 25px;
+  border: 2px solid var(--branco-puro);
+  max-width: 900px;
+  margin: 0 auto;
+  /* ADICIONADO: Transição suave para o efeito de hover */
+  transition: transform 0.3s ease;
+}
+/* ADICIONADO: Efeito de hover para a caixa de texto */
+.blurb-inner:hover {
+  transform: translateY(-10px);
+}
+.blurb-text {
+  font-size: 1.7rem;
+  line-height: 1.6;
+  color: var(--branco-texto);
+}
+
+/* Seção Benefícios */
+#beneficios h2 span {
+    color: var(--amarelo-destaque);
+}
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 40px auto 0 auto;
+  text-align: left;
+}
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  font-size: 2rem;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--rosa-fundo), var(--preto-fundo));
+  border: 2px solid var(--branco-puro);
+  transition: transform 0.3s ease;
+}
+.benefit:hover {
+  transform: translateY(-10px);
+}
+.benefit-icon {
+  flex-shrink: 0;
+}
+.benefit p {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--branco-puro);
+}
+
+/* Seção CTA (Call to Action - "Pronta para iniciar...") */
+.cta {
+    padding: 60px 22px;
+    text-align: center;
+}
+.cta-box {
+  background: linear-gradient(135deg, var(--rosa-fundo), var(--preto-fundo));
+  padding: 30px;
+  border-radius: 25px;
+  border: 2px solid var(--branco-puro);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.cta-box h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: var(--amarelo-destaque);
+}
+.cta-box p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    color: var(--branco-texto);
+}
+
+/* Deixa os botões da seção CTA transparentes no estado padrão */
+.cta .btn-primary,
+.cta .btn-outline {
+    background-color: transparent;
+}
+/* Garante que o efeito hover amarelo se aplique corretamente nos botões da CTA */
+.cta .btn-primary:hover,
+.cta .btn-outline:hover {
+    background-color: var(--amarelo-destaque);
+    color: #000;
+    border-color: #000;
+}
+
+
+footer {
+  display: flex;
+  flex-direction: column; /* Coloca tudo em coluna: colunas + bottom */
+  align-items: center;
+  padding: 30px;
+ background: linear-gradient(135deg,#960053, #0000);
+  color: #ddd;
+}
+
+.footer-col-container {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  flex-wrap: wrap; /* permite quebrar em várias linhas em telas pequenas */
+  margin-bottom: 20px; /* espaço entre colunas e footer-bottom */
+}
+
+.footer-col h3 {
+  margin-bottom: 10px;
+  color: #ff66a3;
+}
+
+.footer-col a {
+  color: #ddd;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: #fa4890;
+}
+
+.footer-bottom {
+  text-align: center;
+  width: 100%; /* ocupa toda a largura */
+  padding: 10px;
+  font-size: 14px;
+  border-top: 1px solid #333;
+}

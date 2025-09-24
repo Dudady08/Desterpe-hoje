@@ -1,0 +1,168 @@
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* ALTERADO: Padding igual ao das outras páginas */
+  padding: 16px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* REMOVIDO: Altura fixa de 80px foi removida */
+  z-index: 9999;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.navbar a:hover {
+  color: #ec4899;
+}
+
+/* Regra correta para o logo */
+.navbar .logo-img {
+  height: 64px;
+  width: auto;
+  display: block;
+}
+
+footer {
+  display: flex;
+  flex-direction: column; /* Coloca tudo em coluna: colunas + bottom */
+  align-items: center;
+  padding: 30px;
+  background: #12122b;
+  color: #ddd;
+}
+
+footer {
+  display: flex;
+  flex-direction: column; /* Coloca tudo em coluna: colunas + bottom */
+  align-items: center;
+  padding: 30px;
+ background: linear-gradient(135deg,#960053, #0000);
+  color: #ddd;
+}
+
+.footer-col-container {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  flex-wrap: wrap; /* permite quebrar em várias linhas em telas pequenas */
+  margin-bottom: 20px; /* espaço entre colunas e footer-bottom */
+}
+
+.footer-col h3 {
+  margin-bottom: 10px;
+  color: #ff66a3;
+}
+
+.footer-col a {
+  color: #ddd;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: #fa4890;
+}
+
+.footer-bottom {
+  text-align: center;
+  width: 100%; /* ocupa toda a largura */
+  padding: 10px;
+  font-size: 14px;
+  border-top: 1px solid #333;
+}
+
+
+/* Estilos Gerais */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* Ajusta a seção de contato (mais para cima) */
+#contato-section {
+  padding: 60px 20px 40px; /* antes: provavelmente estava com muito padding-top */
+  text-align: center;
+  font-size: 2rem;
+}
+
+.tamanho {
+  font-size: 1.5rem;
+}
+
+/* Caixa principal */
+.contato-card {
+  display: flex;
+  justify-content: space-between; /* separa esquerda e direita */
+  align-items: flex-start;
+  gap: 40px;
+  background: linear-gradient(135deg, #960053, #000000);
+  border-radius: 14px;
+  padding: 30px;
+  margin: 0 auto;
+  max-width: 1000px;
+  color: #fff;
+}
+
+/* Cada coluna */
+.contato-col {
+  flex: 1;
+}
+
+.contato-col h3 {
+  margin-bottom: 12px;
+  color: #ff66a3;
+  font-size: 2rem;
+}
+
+/* Links e textos */
+.contato-col a {
+  color: #ddd;
+  text-decoration: none;
+  display: block;
+  margin: 6px 0;
+  font-size: 1.5rem;
+}
+
+.contato-col a:hover {
+  color: #fa4890;
+}
+
+/* Responsivo (empilha no celular) */
+@media (max-width: 768px) {
+  .contato-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.info-contato {
+  background: linear-gradient(135deg, #960053, #000000);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: left;
+}
+.info-contato a {
+  color: #ddd;
+  text-decoration: none;
+}
+
+.info-contato a:hover {
+   color: #fa4890;
+}
